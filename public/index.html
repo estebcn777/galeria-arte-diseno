@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería Arte y Diseño</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="title">Galería <span class="accent">Arte y Diseño</span></span>
+      <span class="subtitle">Catálogo de obras</span>
+    </a>
+    <div class="header-actions">
+      <a class="btn ghost" id="adminLink" href="/admin">Administración</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Obras de Arte y Diseño</h1>
+    <p>Explora nuestra colección. Cada pieza está cuidadosamente seleccionada por su valor artístico y de diseño.</p>
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o características..." />
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="grid" class="grid"></div>
+    <div id="emptyState" class="empty-state hidden">
+      <h2>Aún no hay obras publicadas</h2>
+      <p class="muted">Vuelve pronto para descubrir nuevas piezas.</p>
+    </div>
+  </main>
+
+  <!-- Modal de detalle -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detailName">Producto</h2>
+        <button class="close-x" data-close-detail>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row" style="gap:24px; align-items:flex-start;">
+          <div style="flex:1.2; min-width:240px;">
+            <img id="detailMainImg" class="detail-main-img" alt="Imagen principal" />
+            <div class="thumbs" id="detailThumbs"></div>
+          </div>
+          <div style="flex:1;">
+            <div class="detail-price" id="detailPrice"></div>
+            <h4 class="muted" style="margin:18px 0 6px;">Características</h4>
+            <p class="detail-features" id="detailFeatures"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-area" id="toastArea"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/gallery.js"></script>
+</body>
+</html>

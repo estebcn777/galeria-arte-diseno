@@ -1,0 +1,9 @@
+node_modules/
+data/
+uploads/*
+!uploads/.gitkeep
+.env
+*.log
+.DS_Store
+cookies.txt
+test.png

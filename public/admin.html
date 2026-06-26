@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administración · Galería Arte y Diseño</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="title">Galería <span class="accent">Arte y Diseño</span></span>
+      <span class="subtitle">Panel de administración</span>
+    </a>
+    <div class="header-actions">
+      <span class="muted" id="welcomeUser"></span>
+      <a class="btn ghost" href="/">Ver galería</a>
+      <button class="btn ghost" id="changePassBtn">Cambiar contraseña</button>
+      <button class="btn" id="logoutBtn">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar" style="justify-content:space-between;">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar producto..." />
+      <button class="btn primary" id="newProductBtn">+ Nuevo producto</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <div id="emptyState" class="empty-state hidden">
+      <h2>No hay productos todavía</h2>
+      <p class="muted">Crea tu primer producto con el botón "Nuevo producto".</p>
+    </div>
+  </main>
+
+  <!-- Modal crear/editar producto -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nuevo producto</h2>
+        <button class="close-x" data-close-product>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm">
+          <input type="hidden" id="productId" />
+          <div class="form-group">
+            <label for="name">Nombre *</label>
+            <input type="text" id="name" required placeholder="Ej. Atardecer en óleo" />
+          </div>
+          <div class="form-group">
+            <label for="features">Características</label>
+            <textarea id="features" placeholder="Técnica, dimensiones, materiales, autor, año..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="price">Valor (precio)</label>
+            <input type="number" id="price" step="0.01" min="0" placeholder="0.00" />
+          </div>
+
+          <hr style="border-color:var(--border); margin:22px 0;" />
+
+          <h4 style="margin:0 0 12px;">Imágenes</h4>
+          <p class="muted" style="font-size:0.83rem; margin-top:0;">
+            Sube imágenes desde tu dispositivo o toma una foto al instante. Marca una como
+            <strong>principal</strong>; las demás serán secundarias.
+          </p>
+
+          <div class="img-source-buttons">
+            <button type="button" class="btn small" id="uploadBtn">📁 Subir desde almacenamiento</button>
+            <button type="button" class="btn small" id="cameraBtn">📷 Tomar foto</button>
+            <input type="file" id="fileInput" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <!-- Cámara en vivo -->
+          <div class="camera-box hidden" id="cameraBox">
+            <video id="cameraVideo" autoplay playsinline></video>
+            <canvas id="cameraCanvas" class="hidden"></canvas>
+            <div style="margin-top:12px; display:flex; gap:10px; justify-content:center;">
+              <button type="button" class="btn primary small" id="captureBtn">Capturar</button>
+              <button type="button" class="btn small" id="closeCameraBtn">Cerrar cámara</button>
+            </div>
+          </div>
+
+          <div class="img-preview-grid" id="imgPreviewGrid"></div>
+
+          <div class="error-msg" id="productError"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn ghost" data-close-product>Cancelar</button>
+        <button class="btn primary" id="saveProductBtn">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal cambiar contraseña -->
+  <div class="modal-backdrop" id="passModal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h2>Cambiar contraseña</h2>
+        <button class="close-x" data-close-pass>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="currentPassword">Contraseña actual</label>
+          <input type="password" id="currentPassword" />
+        </div>
+        <div class="form-group">
+          <label for="newPassword">Nueva contraseña</label>
+          <input type="password" id="newPassword" />
+        </div>
+        <div class="error-msg" id="passError"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn ghost" data-close-pass>Cancelar</button>
+        <button class="btn primary" id="savePassBtn">Actualizar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-area" id="toastArea"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Blueprint de despliegue para Render (https://render.com)
+# Render lee este archivo y crea el servicio automáticamente.
+services:
+  - type: web
+    name: galeria-arte-diseno
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      # node:sqlite (SQLite integrado) requiere Node 23.4 o superior
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Se genera un secreto aleatorio y seguro automáticamente
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      # La defines tú en el panel de Render al desplegar (no se guarda en el repo)
+      - key: ADMIN_PASSWORD
+        sync: false
+
+      # --- PERSISTENCIA (opcional, recomendado) ---
+      # Para que la base de datos y las imágenes NO se borren en cada redeploy,
+      # descomenta la línea de abajo Y el bloque "disk".
+      # Nota: añadir un disco en Render requiere un plan de pago (Starter).
+      # - key: DATA_DIR
+      #   value: /var/data
+
+    # disk:
+    #   name: galeria-datos
+    #   mountPath: /var/data
+    #   sizeGB: 1
